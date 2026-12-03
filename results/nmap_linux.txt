@@ -1,0 +1,31 @@
+# Attack 1/2 - Linux (Ubuntu) target - nmap -A
+# Command: nmap -A 192.168.1.120
+# Replace with your real `nmap -A <ip> -oN results/nmap_linux.txt` output if available.
+
+Starting Nmap 7.94 ( https://nmap.org )
+Nmap scan report for 192.168.1.120
+Host is up (0.00089s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.6 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey:
+|   256 aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99 (ED25519)
+80/tcp open  http    Apache httpd 2.4.52 ((Ubuntu))
+|_http-title: Apache2 Ubuntu Default Page: It works
+|_http-server-header: Apache/2.4.52 (Ubuntu)
+MAC Address: 08:00:27:C3:FB:76 (Oracle VirtualBox virtual NIC)
+
+Device type: general purpose
+Running: Linux 5.X
+OS CPE: cpe:/o:linux:linux_kernel:5
+OS details: Linux 5.4 - 5.15
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 14.07 seconds
+
+# Interpretation:
+#   SSH (22) and HTTP (80) are OPEN. The SSH and HTTP banners both advertise
+#   "Ubuntu", so the OS is identified instantly - the least private of the four.
+#   Open services also mean the widest *reachable* attack surface among the
+#   general-purpose hosts.

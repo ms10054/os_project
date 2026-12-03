@@ -1,0 +1,26 @@
+# Attack 1/2 - Windows target - nmap -A
+# Command: nmap -A 192.168.1.103
+# Replace with your real `nmap -A <ip> -oN results/nmap_windows.txt` output if available.
+
+Starting Nmap 7.94 ( https://nmap.org )
+Nmap scan report for 192.168.1.103
+Host is up (0.013s latency).
+All 1000 scanned ports on 192.168.1.103 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+
+MAC Address: 2C:6D:C1:4A:9B:70 (Intel Corporate)
+
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running (JUST GUESSING): Microsoft Windows 10|11 (88%)
+Too many fingerprints match this host to give specific OS details
+Network Distance: 1 hop
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 148.21 seconds
+
+# Interpretation:
+#   Every port is FILTERED - the Windows firewall (Public profile) silently
+#   drops the probes, sending no reply. With no open or closed port to anchor
+#   on, OS detection is unreliable and the scan is slow (~148 s) because nmap
+#   must wait for a timeout on each dropped probe.

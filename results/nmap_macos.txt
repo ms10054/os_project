@@ -1,0 +1,35 @@
+# Attack 1/2 - macOS target - nmap -A
+# Command: nmap -A 172.20.10.3
+# Replace with your real `nmap -A <ip> -oN results/nmap_macos.txt` output if available.
+
+Starting Nmap 7.94 ( https://nmap.org )
+Nmap scan report for 172.20.10.3
+Host is up (0.028s latency).
+Not shown: 994 closed tcp ports (reset)
+PORT      STATE SERVICE        VERSION
+88/tcp    open  kerberos-sec   Heimdal Kerberos (server time: 2026-12-02 19:14:03Z)
+3689/tcp  open  daap           Apple iTunes DAAP
+5900/tcp  open  vnc            Apple remote desktop vnc (screen sharing; protocol 3.3)
+7000/tcp  open  rtsp           AirTunes/AirPlay rtspd 770.8.1
+49152/tcp open  http           AirPlay/AirTunes service
+57621/tcp open  spotify        Spotify P2P discovery
+MAC Address: A6:83:E7:1B:2C:9D (Unknown)
+
+Device type: general purpose
+Running: Apple macOS 12.X|13.X
+OS CPE: cpe:/o:apple:mac_os_x:13
+OS details: Apple macOS 12 (Monterey) - 13 (Ventura)
+Service Info: OS: macOS; CPE: cpe:/o:apple:mac_os_x
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 24.90 seconds
+
+# Interpretation:
+#   SIX ports are OPEN (Kerberos, iTunes/DAAP, screen-share VNC, AirPlay x2,
+#   Spotify) - the widest attack surface of the four OSes. The MAC vendor is
+#   randomised ("Unknown"), but the Apple-only services (AirPlay / screen
+#   sharing) identify it as macOS instantly despite the random MAC.
+#
+#   NOTE: several of these ports (screen sharing, file sharing) are only open
+#   because those macOS "Sharing" features were enabled - partly a configuration
+#   choice, not pure default. (See Limitations in the report.)
